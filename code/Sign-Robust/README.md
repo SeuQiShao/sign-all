@@ -5,16 +5,9 @@ experiments in the manuscript and Supplementary Information. It calls the
 canonical E2V3 trainer in `../SIGN-phase` and the shared generators in
 `../Data_generation`.
 
-This repository contains SIGN implementations and experiment protocols only.
-Third-party baseline implementations are not redistributed. External traffic
-baselines such as STGNN/MTGNN/ASTGCN/MSTGCN/STSGCN/STGCN were sourced from the
-unified GitHub benchmark repository STG4Traffic
-(https://github.com/trainingl/STG4Traffic), with the original projects'
-licenses and citations retained outside this repository.
+See [data and software sources](../DATA_LICENSES.md) for external comparisons.
 
 ## Experiment families
-
-The registry covers:
 
 1. nested L1/L2/L3 support-library recovery;
 2. DBSCAN sensitivity and consensus strategies;
@@ -65,4 +58,4 @@ horizon, RMSE, MAPE, and MSE.
 
 `configs/*.json` is the authoritative experiment specification and
 `manifest.json` is the registry. `references/SCOPE.md` gives the
-manuscript/SI crosswalk without machine-specific paths.
+corresponding manuscript sections.

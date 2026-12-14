@@ -18,7 +18,7 @@ from torch_geometric.nn import MessagePassing
 
 
 class HeatDiffusion(MessagePassing):
-    #dx_i/dt = -k_{i,j} \sum A_{i,j}(xi-xj)
+    #dx_i/dt = -k_{i,j} \\sum A_{i,j}(xi-xj)
     def __init__(self, edge_index, edge_attr = None, aggr = 'add'):
         super(HeatDiffusion, self).__init__()
         self.aggr = aggr
@@ -75,7 +75,7 @@ class Kuramoto(MessagePassing):
 class SIS(MessagePassing):
     """
     SIS model:
-    dtheta_i/dt = -axi + \sum (1 -xi)xj = -axi \sum xj - xixj
+    dtheta_i/dt = -axi + \\sum (1 -xi)xj = -axi \\sum xj - xixj
 
     """
     def __init__(self, edge_index, edge_attr = None, aggr = 'add'):
@@ -105,7 +105,7 @@ class GeneDynamics(MessagePassing):
     """
     :param t:  time tick
     :param x:  initial value:  is 2d row vector feature, n * dim
-    :return: dxi(t)/dt = -b*xi^f + \sum_{j=1}^{N}Aij xj^h / (1 + xj^h)
+    :return: dxi(t)/dt = -b*xi^f + \\sum_{j=1}^{N}Aij xj^h / (1 + xj^h)
     If t is not used, then it is autonomous system, only the time difference matters in numerical computing
     """
     def __init__(self, edge_index, edge_attr = None, aggr = 'add'):
@@ -138,7 +138,7 @@ class MutualDynamics(MessagePassing):
     """
     :param t:  time tick
     :param x:  initial value:  is 2d row vector feature, n * dim
-    :return: dxi(t)/dt = bi + xi(1-xi/ki)(xi/ci-1) + \sum_{j=1}^{N}Aij *xi *xj/(di +ei*xi + hi*xj)
+    :return: dxi(t)/dt = bi + xi(1-xi/ki)(xi/ci-1) + \\sum_{j=1}^{N}Aij *xi *xj/(di +ei*xi + hi*xj)
     If t is not used, then it is autonomous system, only the time difference matters in numerical computing
     """
     def __init__(self, edge_index, edge_attr = None, aggr = 'sum'):

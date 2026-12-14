@@ -66,11 +66,16 @@ def check_data_catalogs() -> None:
     catalog = NC_ROOT / "SIGN-data" / "catalog.json"
     payload = json.loads(catalog.read_text(encoding="utf-8"))
     assert isinstance(payload, dict) and payload.get("datasets")
-    with np.load(NC_ROOT / "SIGN-data" / "synthetic" / "fhn_2d.npz", allow_pickle=True) as raw:
-        x = np.asarray(raw["x"])
-        edge_index = np.asarray(raw["edge_index"])
-        assert x.ndim == 3 and edge_index.shape[0] == 2
-        assert edge_index.size == 0 or edge_index.max() < x.shape[1]
+    for record in payload["datasets"]:
+        path = catalog.parent / record["file"]
+        with np.load(path, allow_pickle=False) as raw:
+            x = raw["x"]
+            edge_index = raw["edge_index"]
+            assert x.ndim == 3 and x.shape[2] == record["dimension"], path
+            assert x.shape[0] == len(raw["t"]) and np.isfinite(x).all(), path
+            assert edge_index.ndim == 2 and edge_index.shape[0] == 2, path
+            if edge_index.size:
+                assert edge_index.min() >= 0 and edge_index.max() < x.shape[1], path
 
 
 def check_robust_registry() -> None:

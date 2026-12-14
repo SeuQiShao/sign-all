@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "experiment_id": "phase2_refinement",
-  "paper_reference": ["main:2.3", "main:Fig.3f-g", "SI:V.C-D", "SI:Tables S6-S8"],
+  "paper_reference": ["main:2.3", "main:Fig.3f-g", "SI:V.C-D", "SI:Tables S10-S12"],
   "status": "paper_exact",
   "purpose": "Quantify conservative Phase-II pruning and its effect on equation rollout.",
   "support_matrix": {

@@ -1,0 +1,16 @@
+panel,x,method,mean,std
+comparison_smape_nodes,10,Ours,0.011609304,0.00146313
+comparison_smape_nodes,100,Ours,0.0110772,0.002692204
+comparison_smape_nodes,1000,Ours,0.011232057,0.003003018
+comparison_smape_nodes,10000,Ours,0.011168533,0.003459778
+comparison_smape_nodes,100000,Ours,0.011185133,0.000743629
+comparison_smape_nodes,10,Two-Step,0.131937658,0.019714759
+comparison_smape_nodes,100,Two-Step,0.17184292,0.013444468
+comparison_smape_nodes,1000,Two-Step,0.1290989,0.023397333
+comparison_smape_nodes,10000,Two-Step,0.066814552,0.021212402
+comparison_smape_nodes,100000,Two-Step,0.152771903,0.015921025
+comparison_smape_nodes,10,LAGNA,0.081702132,0.008287461
+comparison_smape_nodes,100,LAGNA,0.090061261,0.031521442
+comparison_smape_nodes,1000,LAGNA,0.08035338,0.011253271
+comparison_smape_nodes,10000,LAGNA,0.159711702,0.036054251
+comparison_smape_nodes,100000,LAGNA,0.142419363,0.049846777

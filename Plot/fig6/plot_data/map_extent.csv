@@ -1,0 +1,4 @@
+split,x_min_longitude_w,x_max_longitude_w,y_min_latitude,y_max_latitude
+train,120,170,-5,5
+test,120,170,-5,5
+all,120,170,-5,5

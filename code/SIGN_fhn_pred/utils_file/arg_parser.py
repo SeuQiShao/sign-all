@@ -169,6 +169,7 @@ def parse_args():
     )
 
 
+    parser.add_argument("--root", help="Dataset directory containing the raw/ graph directory")
     args = parser.parse_args()
     args.test = True
 
@@ -179,7 +180,7 @@ def parse_args():
     args.validate = not args.no_validate
     args.use_encoder = not args.dont_use_encoder
     args.time = datetime.datetime.now().isoformat().replace(':','')
-    args.root = '/data/scratch/acw802/SIGN_lasso_hd_pred/{}_{}_{}_{}_{}'.format(args.ode_model, args.num_atoms, args.network, args.time_interval, args.time_stamp)
+    args.root = args.root or 'SIGN_data/{}_{}_{}_{}_{}'.format(args.ode_model, args.num_atoms, args.network, args.time_interval, args.time_stamp)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
 

@@ -26,7 +26,7 @@ library is generated from the requested state dimension, so the 1D, 2D, and
 
 ## Run
 
-From the `NC` directory:
+Run these commands from the parent directory.
 
 ```powershell
 python SIGN-phase/trainer.py --help
@@ -39,12 +39,4 @@ The trainer consumes a canonical dataset directory containing the PyG
 `Sign-Robust/scripts/run_canonical_npz_case.py`, which then launches this
 trainer without changing its algorithm.
 
-The canonical model code does not contain ablation-result files or baseline
-implementations. Use `SIGN-benchmarks/` for the compact Fig. 2 benchmark
-runner, which calls this implementation with fixed manuscript settings;
-use `Sign-Robust/` for robustness matrices,
-[`../SIGN_fhn_pred/`](../SIGN_fhn_pred/README.md) for the FHN prediction
-experiment, and [`../SIGN_sst_pred/`](../SIGN_sst_pred/README.md) for the
-ENSO/SST experiment. The two prediction packages are independent projects
-with their own data interfaces and are not alternative primary algorithm
-entry points.
+See the [benchmark runner](../SIGN-benchmarks/README.md) for small examples and [robustness protocols](../Sign-Robust/README.md) for parameter grids.

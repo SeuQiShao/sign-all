@@ -281,8 +281,8 @@ def draw_workflow(ax) -> None:
     top_arrow_y = 0.84 - shift_down_3pt
     draw_arrow(ax, (left_x + box_w + 0.01, top_arrow_y), (right_x - 0.01, top_arrow_y))
     draw_arrow(ax, (right_center, top_y - 0.02), (right_center, bottom_y + box_h + 0.02))
-    draw_arrow(ax, (left_x + box_w + 0.01, bottom_y + box_h / 2),
-               (right_x - 0.01, bottom_y + box_h / 2))
+    draw_arrow(ax, (right_x - 0.01, bottom_y + box_h / 2),
+               (left_x + box_w + 0.01, bottom_y + box_h / 2))
 
 
 def main() -> None:

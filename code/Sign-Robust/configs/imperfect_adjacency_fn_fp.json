@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "experiment_id": "imperfect_adjacency_fn_fp",
-  "paper_reference": ["SI:VI.E", "SI:Tables S9-S10"],
+  "paper_reference": ["SI:VI.E", "SI:Tables S13-S14"],
   "status": "paper_exact",
   "purpose": "Quantify equation-recovery degradation when an available adjacency estimate contains false-negative and false-positive edges.",
   "data_generation": {
@@ -25,6 +25,6 @@
   "model": {"pipeline": ["phase1_support_identification", "phase2_fixed_support_coefficient_refinement"], "corruption_specific_tuning": false},
   "evaluation": ["adjacency_f1", "support_precision", "support_recall", "support_f1", "K", "coefficient_sMAPE", "active_coefficient_error", "rollout_MSE"],
   "outputs": {"raw": "csv", "summary": ["mean", "std"], "heatmaps": ["kuramoto_coefficient_sMAPE", "fhn_coefficient_sMAPE", "rossler_coefficient_sMAPE"], "summary_panel": "adjacency_F1_vs_support_F1"},
-  "scope_guard": "SIGN assumes an available adjacency estimate; this is not unknown-network inference.",
+  "scope_guard": "Inference uses a perturbed adjacency estimate.",
   "implementation": {"case_runner": "../Sign-Robust/scripts/run_robust_case.py", "matrix_runner": "../Sign-Robust/scripts/run_robust_matrix.sh", "generator": "../Data_generation/generate_robust.py", "identifier": "../SIGN-phase/trainer.py"}
 }

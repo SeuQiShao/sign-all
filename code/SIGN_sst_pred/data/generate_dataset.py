@@ -205,7 +205,7 @@ def get_args():
     #network files: github/musae_git_edges.csv, bn-fly/bn-fly-drosophila_medulla_1.edges, bn-human-BNU_1_0025890_session_178k/bn-human-BNU_1_0025890_session_1.edges
     # catster/soc-catster.edges, fb-indiana/socfb-Indiana.mtx, human-gene/bio-human-gene2.edges, mammalia-voles-bhp-trapping-2k/mammalia-voles-bhp-trapping.edges
     # bio-mouse-gene/bio-mouse-gene.edges
-    parser.add_argument('--file_path', type=str, default='D:/QMcode/sign_all/networks/human-gene/bio-human-gene2.edges', help='file path')
+    parser.add_argument('--file_path', type=str, default='network.edges', help='file path')
 
     parser.add_argument('--undirected', type=bool, default=False, help='generate undirected graph')
 

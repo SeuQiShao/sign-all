@@ -1,34 +1,9 @@
-# ENSO/SST Data Provenance
+# Sea surface temperature data
 
-`data1.pt` contains the cleaned SST data used for the ENSO/Niño3.4 prediction experiment in this study.
+Download [data1.pt](https://github.com/SeuQiShao/sign-all/releases/download/SSTdata/data1.pt) from the [SSTdata release](https://github.com/SeuQiShao/sign-all/releases/tag/SSTdata). The source archive includes the same file under `SIGN_sst_pred/SIGN_data/enso_71987/raw/`. See [graph metadata](sst_enso_71987.json) for the SHA-256 digest.
 
-The file is publicly available in this repository at:
+The graph derives from [SSTG version 1.0](https://doi.org/10.5281/zenodo.4419804), distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite Cao, M. et al., “A new global gridded sea surface temperature data product based on multisource data,” *Earth System Science Data* **13**, 2111–2134 (2021). The original attribution and license apply to the derived data.
 
-https://github.com/SeuQiShao/sign-all/releases/tag/SSTdata
+The PyTorch Geometric record contains 71,987 sites and 120 monthly states. The trainer estimates the normalization from states 0–95. State 0 initializes the full rollout. Fig. 6 and Fig. S4 display states 1–119, covering 95 training months and 24 test months. The separate 24-month forecast starts from observed state 95.
 
-The dataset is derived from the publicly available SSTG dataset and was prepared for the experimental workflow using `Data_generation/prepare_sst_dataset.py`. The preprocessing preserves the supplied SST trajectory and graph structure and does not reconstruct the upstream dataset.
-
-The upstream data source is SSTG [45]:
-
-Cao, M. et al., “A new global gridded sea surface temperature data product based on multisource data,” *Earth System Science Data* **13**, 2111–2134 (2021) [Ref. 45 in the manuscript; Supplementary Information, Section S25].
-
-SSTG Version 1.0 is publicly available at:
-
-https://doi.org/10.5281/zenodo.4419804
-
-and is distributed under the CC BY 4.0 license. The original SSTG attribution and license remain applicable to this derived dataset and are not replaced by the MIT license of this repository.
-
-## Dataset used in this study
-
-The processed dataset corresponds to the equatorial eastern Pacific/Niño3.4 experiment described in the manuscript, with spatial aggregation applied during preprocessing. It contains 120 monthly states over 71,987 retained spatial nodes.
-
-For visualization, the SST values are inverse-normalized as:
-
-`x * 1.3180 + 26.9876`
-
-The spatial coordinates in `enso_xy_71987.csv` are aligned row-by-row with the SST node dimension. The figure-generation workflow uses:
-
-- `latitude = -xy[:, 0]`
-- `western longitude = 180 - xy[:, 1]`
-
-The state at index 0 is the observed ground-truth state used to initialize the rollout. The figure-generation workflow displays states at indices 1–119, corresponding to 95 training months followed by 24 held-out test months.
+Use [the SST trainer](../../SIGN_sst_pred/README.md) for prediction. `Data_generation/prepare_sst_dataset.py` converts a graph to the time-major NPZ format for analysis.

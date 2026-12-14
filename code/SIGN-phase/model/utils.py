@@ -4,16 +4,10 @@ import torch
 import torch.nn.functional as F
 import torch.distributions as tdist
 from torch.autograd import Variable
-from sklearn.metrics import roc_auc_score, r2_score, mean_squared_error
 from collections import defaultdict
-from scipy.spatial.transform import Rotation as R
 import networkx as nx
-import scipy.sparse as sp
 from networkx.algorithms.community import greedy_modularity_communities
-from sklearn.linear_model import OrthogonalMatchingPursuit, LassoCV
 from itertools import combinations
-from torch_geometric.data import Data
-from torch_geometric.loader import ClusterData, ClusterLoader
 
 def my_softmax(input, axis=1):
     """Based on https://github.com/ethanfetaya/NRI (MIT License)."""
@@ -141,6 +135,7 @@ def edge_accuracy(preds, target, binary=True):
 
 def calc_auroc(pred_edges, GT_edges):
     pred_edges = 1 - pred_edges[:, :, :, 0]
+    from sklearn.metrics import roc_auc_score
     return roc_auc_score(
         GT_edges.cpu().detach().flatten(),
         pred_edges.cpu().detach().flatten(),  # [:, :, 1]
@@ -402,6 +397,7 @@ def networkx_reorder_nodes(G, type=None):
     C = nx.to_scipy_sparse_matrix(G, format='coo')
     new_row = np.array([nodes_map[x] for x in C.row], dtype=np.int32)
     new_col = np.array([nodes_map[x] for x in C.col], dtype=np.int32)
+    import scipy.sparse as sp
     new_C = sp.coo_matrix((C.data, (new_row, new_col)), shape=C.shape)
     new_G = nx.from_scipy_sparse_matrix(new_C)
     return new_G
@@ -448,6 +444,7 @@ def calculate_r2(pred, target):
 
     pred = pred.detach().cpu().numpy().reshape(-1, pred.shape[-1])
     target = target.detach().cpu().numpy().reshape(-1, target.shape[-1])
+    from sklearn.metrics import r2_score
     r2 = r2_score(target, pred, multioutput='uniform_average')
     return r2
 
@@ -539,6 +536,9 @@ def generate_sbm(n, k=3, p_in=0.05, p_out=0.05, sparsity_factor=0.1):
 
 
 def partition_graph_pyg(edge_index, num_nodes, num_parts=2):
+    from torch_geometric.data import Data
+    from torch_geometric.loader import ClusterData, ClusterLoader
+
     data = Data(edge_index=edge_index, num_nodes=num_nodes)
     cluster_data = ClusterData(data, num_parts=num_parts, recursive=True)
     cluster_loader = ClusterLoader(cluster_data, batch_size=1, shuffle=False)

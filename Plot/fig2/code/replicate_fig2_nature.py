@@ -1,10 +1,4 @@
-"""Recreate Fig. 2 from the portable submission data package.
-
-The script is intentionally self-contained: it reads only CSV matrices from
-the sibling ``plot_data`` directory and writes the publication exports next to
-the three package directories.  All appearance controls and displayed
-trajectory indices remain in the DISPLAY_SELECTIONS block below.
-"""
+"""Draw Fig. 2 from the CSV files in plot_data."""
 
 from __future__ import annotations
 
@@ -762,8 +756,6 @@ def build_figure() -> tuple[plt.Figure, dict[str, object]]:
 
     data_manifest = {
         "figure_size_cm": [FIG_W_CM, FIG_H_CM],
-        "data_policy": "No rows were filtered or smoothed; each displayed trajectory uses its complete time series.",
-        "source_data_policy": "Empty by design: the figure is reproducible from the compact plot_data CSV package.",
         "plot_data_directory": "plot_data",
         "plot_data_files": {
             "heatmap_errors": [
@@ -825,4 +817,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

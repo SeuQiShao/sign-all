@@ -1,11 +1,11 @@
-# FigSI1 scale robustness
+# Fig. S1 · Robustness at two network sizes
 
-This folder contains the Python redraw package for the 2 × 5 scale-robustness
-SI figure. Run from this directory with:
+The `1k` and `100k` tables compare noise, sampling, heterogeneity and coupling across network sizes. `Gene` denotes Michaelis–Menten dynamics.
 
-```powershell
-python code\plot_si1.py
+Run the following command from `figSI1/` after installing the [plotting requirements](../requirements.txt).
+
+```bash
+python code/plot_si1.py
 ```
 
-The script reads only `plot_data` and writes the complete figure plus panels
-a–e to `code/output` as editable SVG/PDF and 600-dpi PNG/TIFF files.
+The script writes the figures to `code/output/` relative to this directory.

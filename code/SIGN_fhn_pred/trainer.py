@@ -2,8 +2,6 @@ import os
 from collections import defaultdict
 import time
 import numpy as np
-os.environ['CUDA_LAUNCH_BLOCKING'] = '1'
-os.environ['CUDA_VISIBLE_DEVICES'] = "0"
 import torch
 from model.modules import *
 from utils_file import arg_parser, logger, data_loader, primary_mask, forward_pass_and_eval

@@ -1,0 +1,2 @@
+panel,subset,slope,intercept,r2,source_note
+f,all,2.09238119754211,0.00593405363889797,0.412513396104662,OLS over all 71987 nodes using sst_std_all_c and mape_all_percent

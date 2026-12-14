@@ -1,0 +1,16 @@
+panel,x,x_label,method,mean,std
+comparison_missing_nodes,1,800,Ours,0.034707,0.022396
+comparison_missing_nodes,2,850,Ours,0.034709,0.022389
+comparison_missing_nodes,3,900,Ours,0.065801,0.068179
+comparison_missing_nodes,4,950,Ours,0.034913,0.022464
+comparison_missing_nodes,5,990,Ours,0.034617,0.022285
+comparison_missing_nodes,1,800,Two-Step,0.081967,0.034762
+comparison_missing_nodes,2,850,Two-Step,0.069819,0.034617
+comparison_missing_nodes,3,900,Two-Step,0.239115,0.064521
+comparison_missing_nodes,4,950,Two-Step,0.251979,0.034456
+comparison_missing_nodes,5,990,Two-Step,0.281556,0.034335
+comparison_missing_nodes,1,800,LAGNA,0.169744428,0.06008
+comparison_missing_nodes,2,850,LAGNA,0.169180117,0.044126
+comparison_missing_nodes,3,900,LAGNA,0.1779584,0.052936
+comparison_missing_nodes,4,950,LAGNA,0.145418992,0.010939
+comparison_missing_nodes,5,990,LAGNA,0.149035673,0.03491

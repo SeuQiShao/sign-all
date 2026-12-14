@@ -1,67 +1,34 @@
-import numpy as np
+"""Load the single SST graph without writing into shared data directories."""
+from pathlib import Path
 import torch
-from torch_geometric.data import DataLoader
-import os
-import sys
-sys.path.append("..")
-sys.path.append(".")
-from utils_file import arg_parser
-from model.utils import *
-from sklearn.preprocessing import MinMaxScaler
-from torch_geometric.data import InMemoryDataset, Dataset, Data
-from itertools import repeat, product, chain
 
-class SimulationDynamic(InMemoryDataset):
-    def __init__(self, root, transform=None, pre_transform=None):
-        super(SimulationDynamic, self).__init__(root)
-        self.root = root
-        self.data, self.slices = torch.load(self.processed_paths[0])
-
-        print(self.data.x[:,:96,:].max(),self.data.x[:,:96,:].min(), self.data.x[:,:96,:].mean(), self.data.x[:,:96,:].std())
-        print(self.data.x.shape)
+TRAIN = 96
 
 
-        self.data.x = (self.data.x - self.data.x[:,:96,:].mean())/self.data.x[:,:96,:].std()
-    def raw_file_names(self):
-        file_name_list = os.listdir(self.raw_dir)
-        return file_name_list
-
-    @property
-    def processed_file_names(self):
-        return 'geometric_data_processed.pt'
-
-    def download(self):
-        raise NotImplementedError('Must indicate valid location of raw data. '
-                                  'No download allowed')
-
-    def get(self, idx):
-        if self.slices:
-            data = Data()
-            for key in self.data.keys:
-                item, slices = self.data[key], self.slices[key]
-                s = list(repeat(slice(None), item.dim()))
-                s[data.__cat_dim__(key, item)] = slice(slices[idx], slices[idx + 1])
-                data[key] = item[s]
-        else:
-            data = self.data
-        return data
+def load_file(path):
+    # The original PyG graph and historical SIGN files contain Python objects.
+    # Only load trusted files. Older torch releases predate weights_only.
+    import inspect
+    options = {"weights_only": False} if "weights_only" in inspect.signature(torch.load).parameters else {}
+    return torch.load(path, map_location="cpu", **options)
 
 
-    def process(self):
-        # Read data into huge `Data` list.
-        data_list = torch.load(self.raw_paths[0])
-        data, slices = self.collate(data_list)
-        torch.save((data, slices), self.processed_paths[0])
-
-
-#         [num_atoms, num_atoms],
-#     )
-
-
-#     data, adj, do, t = batch
-
-
-if __name__ == '__main__':
-    SimulationDynamic('/home/shaoqi/code/SIGN/dataset/HeatDiffusion_10_power_law')
-
-
+def load_sst(root, num_atoms):
+    path = Path(root) / "raw/data1.pt"
+    if path.is_file():
+        graph, = load_file(path)
+    else:
+        graph, slices = load_file(Path(root) / "processed/geometric_data_processed.pt")
+        if slices and len(slices["x"]) != 2:
+            raise ValueError("Expected a single SST graph")
+    from torch_geometric.data import Batch
+    full = Batch.from_data_list([graph])
+    full.t = full.t.flatten()
+    if full.x.shape != (num_atoms, 120, 1) or full.t.numel() != 120:
+        raise ValueError("Expected x of shape [num_atoms,120,1] and 120 time coordinates")
+    train = full.x[:, :TRAIN]
+    mean, std = train.mean(), train.std()
+    if not torch.isfinite(std) or std <= 0:
+        raise ValueError("Invalid training standard deviation")
+    full.x = (full.x - mean) / std
+    return full, mean.item(), std.item()

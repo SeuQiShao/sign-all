@@ -1,0 +1,16 @@
+panel,x,method,mean,std
+comparison_missing_links,1,Ours,0.01100553,0.003851935
+comparison_missing_links,10,Ours,0.01375164,0.002545805
+comparison_missing_links,20,Ours,0.015469299,0.005414255
+comparison_missing_links,30,Ours,0.015444404,0.005405541
+comparison_missing_links,40,Ours,0.095571438,0.020314811
+comparison_missing_links,1,Two-Step,0.050222771,0.011789267
+comparison_missing_links,10,Two-Step,0.198198427,0.030802028
+comparison_missing_links,20,Two-Step,0.1788085,0.062582975
+comparison_missing_links,30,Two-Step,0.252138689,0.055522295
+comparison_missing_links,40,Two-Step,0.326841824,0.047549579
+comparison_missing_links,1,LAGNA,0.070437599,0.009131741
+comparison_missing_links,10,LAGNA,0.082284,0.026164391
+comparison_missing_links,20,LAGNA,0.074682883,0.014673056
+comparison_missing_links,30,LAGNA,0.078912528,0.018846743
+comparison_missing_links,40,LAGNA,0.080638914,0.010545874

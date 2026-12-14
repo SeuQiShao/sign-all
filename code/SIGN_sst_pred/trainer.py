@@ -1,136 +1,52 @@
-import os
-from collections import defaultdict
-import time
-import numpy as np
-os.environ['CUDA_LAUNCH_BLOCKING'] = '1'
-os.environ['CUDA_VISIBLE_DEVICES'] = "2"
-import torch
-from model.modules import *
-from utils_file import arg_parser, logger, data_loader, primary_mask, forward_pass_and_eval
-from model import utils, model_loader
-from torch_geometric.data import DataLoader
-import tqdm
-import warnings
-import multiprocessing as mp
+"""Train SIGN on SST, optionally eliminate Fourier groups and continue Phase II."""
 import copy
-warnings.filterwarnings("ignore")
+import json
+
+from model import utils
+from utils_file import arg_parser, data_loader, logger, phase_two, primary_mask, term_selection
+from utils_file.forward_pass_and_eval import forecast
 
 
-def train():
-    #stage 1, generate mask
-    f_mask, c_mask = primary_mask.generate_primary_mask(args, train_bactchs)
+def main():
+    args = arg_parser.parse_args()
+    before = None
+    if args.before_checkpoint:
+        before = data_loader.load_file(args.before_checkpoint)
+        phase_two.configure_before(args, before)
+    elif args.seed is None:
+        args.seed = 5
+    arg_parser.seed_all(args.seed)
+    full, mean, std = data_loader.load_sst(args.root, args.num_atoms)
+    train = copy.copy(full)
+    train.x = full.x[:, :data_loader.TRAIN].clone()
+    args.output.mkdir(parents=True, exist_ok=False)
+    logger.record_run(args, mean, std)
+    print(f"seed={args.seed} output={args.output} device={args.device}", flush=True)
 
-    #stage 2, training SIGN
-    # load separator
-    print('Start SIGN Training...')
-    if args.load_folder == "":
+    if before is None:
+        args.T_max_k = utils.generate_season(
+            args, train.x[:, :, 0].numpy(), train.t[:data_loader.TRAIN].numpy(), max_k=args.k_num)
+        masks = primary_mask.generate_primary_mask(args, copy.copy(train))
+        before = phase_two.fit(args, train, masks, "before", args.epochs, args.before_decay_epochs)
 
-        best_loss = np.inf
-        best_epoch = 0
-        soft_mask_c = torch.ones_like(c_mask, device=args.device)
-        soft_mask_f = torch.ones_like(f_mask, device=args.device)
+    final = before
+    if args.select_terms:
+        result = term_selection.select(args, train, before)
+        (args.output / "selection.json").write_text(json.dumps(result, indent=2, allow_nan=False))
+        print(f"cycles/year={result['selected_cycles_per_year']} delta={result['delta']:.8f} "
+              f"ratio={result['ratio']}", flush=True)
+        if args.selection_only:
+            return
+        selected = result["selected"]
+        state, f_mask, c_mask = term_selection.project(args, before, selected)
+        args.T_max_k = args.T_max_k[selected]
+        args.k_num = len(selected)
+        arg_parser.seed_all(args.seed)
+        final = phase_two.fit(args, train, (f_mask, c_mask), "after",
+                              args.refine_epochs, args.refine_decay_epochs, state)
 
-        for epoch in range(args.epochs):
-            t_epoch = time.time()
-            train_losses = defaultdict(list)
-
-            if hasattr(torch.cuda, 'empty_cache'):
-                torch.cuda.empty_cache()
-
-            batchs = train_bactchs.to(args.device)
-
-            losses = forward_pass_and_eval.forward_pass_and_eval(args, decoder, batchs, epoch, c_mask=c_mask * soft_mask_c, f_mask=f_mask * soft_mask_f)
-            wf, wc = losses['wf'], losses['wc']
-            train_losses = utils.append_losses(train_losses, losses)
-            string = logs.result_string("train", epoch, train_losses, t=t_epoch)
-            logs.write_to_log_file(string)
-            logs.append_train_loss(train_losses)
-            expression = utils.functions(args, args.poly_p, args.poly_n, losses['wf'],  losses['wc'], activate=args.activate)[0]
-            logs.write_to_log_file(expression)
-            mae_loss = np.mean(train_losses["loss_mse"])
-
-            if mae_loss < best_loss:
-                print("Best model so far, saving...")
-                logs.create_log(args, decoder=decoder, optimizer=optimizer)
-                print("model saving path: {}".format(args.decoder_file))
-                best_loss = mae_loss
-                soft_mask_c0 = soft_mask_c.clone()
-                soft_mask_f0 = soft_mask_f.clone()
-                wf_0 = losses['wf']
-                wc_0 = losses['wc']
-
-            optimizer.zero_grad()
-            loss = losses["loss"]
-            loss.backward()
-            optimizer.step()
-            logs.draw_loss_curves()
-            # decay coef:
-            decay_factor = 0.9
-
-            soft_mask_c[wc.detach().abs() < max(0.015 * wc.detach().abs().max(), 0.005)] *= decay_factor
-            soft_mask_f[wf.detach().abs() < max(0.015 * wf.detach().abs().max(), 0.005)] *= decay_factor
-
-        decoder.load_state_dict(torch.load(args.decoder_file))
-        print('Successed loading model of {}.'.format(args.decoder_file))
-    else:
-        decoder.load_state_dict(torch.load(args.decoder_file))
-        print('Successed loading model.')
-    decoder.eval()
-
-    #stage3 Eval SIGN
-    test_losses = defaultdict(list)
-    test_batchs0 = test_batchs.to(args.device)
-    fianal_loss = forward_pass_and_eval.forward_pass_and_eval(args, decoder, test_batchs0, epoch, c_mask=c_mask * soft_mask_c0, f_mask=f_mask * soft_mask_f0, save = args.save)
-    test_losses = utils.append_losses(test_losses, fianal_loss)
-    string = logs.result_string("test", epoch, test_losses)
-    logs.write_to_log_file(string)
-    logs.append_test_loss(test_losses)
-    expression = utils.functions(args, args.poly_p, args.poly_n, wf_0,  wc_0, activate=args.activate)[0]
-    logs.write_to_log_file(expression)
-    with open('result.log', 'a+') as f:
-        f.write(args.root + ' ' + str(args.seed) + args.decoder +'\n')
-        f.write(string)
-        f.write('\n')
-        f.write(expression)
-        f.write('\n')
-
-    logs.create_log(
-        args,
-        decoder=decoder,
-        optimizer=optimizer,
-        final_test=True,
-        test_losses=test_losses,
-    )
+    forecast(args, full, final, mean, std)
 
 
 if __name__ == "__main__":
-    mp.set_start_method('spawn')
-    args = arg_parser.parse_args()
-    logs = logger.Logger(args)
-
-    if args.GPU_to_use is not None:
-        logs.write_to_log_file("Using GPU #" + str(args.GPU_to_use))
-
-    dataset = data_loader.SimulationDynamic(args.root)
-
-    All_loader =  DataLoader(dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers, pin_memory=True)
-
-    for batch_idx, onebatchs in enumerate(All_loader):
-        print('Data shape:', onebatchs.x.shape)
-    train_bactchs = onebatchs
-    train_bactchs.x = onebatchs.x[:, :96, :].clone()
-
-    for batch_idx, test_batchs in enumerate(All_loader):
-        print('Data shape:', test_batchs.x.shape)
-
-    if args.t_basis:
-        args.T_max_k = utils.generate_season(args, train_bactchs.x[:,:,0].cpu().numpy(), train_bactchs.t[:96].cpu().numpy(), max_k=args.k_num)
-        print(args.T_max_k)
-    else:
-        args.T_max_k = 0
-    args.k = 0
-    encoder, decoder, optimizer, scheduler = model_loader.load_model(args)
-    train()
-
-
-
+    main()

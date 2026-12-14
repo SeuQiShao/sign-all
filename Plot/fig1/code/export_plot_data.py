@@ -1,11 +1,4 @@
-"""Export the small, public plotting-data package used by Fig. 1.
-
-The original Rössler NPZ files are large experiment artifacts.  This exporter
-keeps the exact values needed by the figure: the five displayed
-trajectory nodes, all node-level MSE values, the coefficient bars, and the
-NetworkX/layout tables.  It is deterministic and is only needed when the
-submission package is rebuilt from the original experiment outputs.
-"""
+"""Convert experiment outputs to the plotting tables for Fig. 1."""
 
 from __future__ import annotations
 

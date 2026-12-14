@@ -20,7 +20,7 @@
       "min_samples_scale": {"min": 0.5, "max": 2.0},
       "nominal_min_samples": 2,
       "tested_parameter_combinations": 24,
-      "discrete_values": "not enumerated in SI; use source implementation nominal grid"
+      "discrete_values": "use the nominal grid from the implementation"
     }
   },
   "evaluation": ["support_f1", "support_precision", "support_recall", "K"],

@@ -1,9 +1,9 @@
 {
   "system": "sst",
-  "source": "supplied PyTorch-Geometric SST graph converted by Data_generation/prepare_sst_dataset.py",
+  "source": "SSTG-derived PyTorch Geometric graph",
   "shape_source": [
-    120,
     71987,
+    120,
     1
   ],
   "dimension": 1,
@@ -18,8 +18,10 @@
   "graph": "source edge_index",
   "directed": true,
   "edge_convention": "edge_index[0] source -> edge_index[1] target",
-  "generator": "Data_generation/prepare_sst_dataset.py",
   "upstream_dataset": "SSTG (Cao et al., Earth System Science Data 13, 2111–2134, 2021)",
   "source_type": "torch_geometric.data.Data",
-  "edge_index_source": "PyG Data.edge_index"
+  "edge_index_source": "PyG Data.edge_index",
+  "file": "SIGN_sst_pred/SIGN_data/enso_71987/raw/data1.pt",
+  "sha256": "4f467641602d6a7951552e62ca3601140cf98497acc4def5ddbcedc26a3f5e8e",
+  "coordinate_order": "[node, time, state_dimension]"
 }

@@ -1,10 +1,4 @@
-"""Reproduce the Nature-style SIGN Fig. 3 (Phase-I/Phase-II) from CSV data.
-
-This submission package is self-contained: the renderer reads only the
-compact CSV files in ``../plot_data`` and writes publication exports to
-``code/output``.  No private source checkout or raw experiment file is needed
-to redraw the figure.
-"""
+"""Draw Fig. 3 from the CSV files in plot_data."""
 
 from __future__ import annotations
 

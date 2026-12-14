@@ -1,14 +1,4 @@
-"""Reproduce the ENSO SST supplementary figure from shared compact CSV data.
-
-The script reads the shared Fig. 6 plotting data from ../fig6/plot_data and
-writes the figure files to ../plot.
-
-The source trajectory contains 120 stored states by 71,987 nodes. Stored state
-index 0 is the initial observed/true value and is not plotted; the compact
-plotting data represent the remaining 119 monthly states. The plot data retain
-every displayed node for spatial/error summaries and retain binned density
-matrices and the four selected trajectories for the image panels.
-"""
+"""Draw Supplementary Fig. S4 from the figure data tables."""
 
 from __future__ import annotations
 
@@ -114,7 +104,7 @@ def plot_map(ax, split: str, title: str, vmax: float, markers: np.ndarray | None
     ax.set_xticks([170, 160, 150, 140, 130, 120])
     ax.set_xticklabels([f"{v}\N{DEGREE SIGN} W" for v in [170, 160, 150, 140, 130, 120]])
     ax.set_yticks([-5, 0, 5])
-    ax.set_yticklabels([f"5\N{DEGREE SIGN} N", "0", f"5\N{DEGREE SIGN} S"])
+    ax.set_yticklabels([f"5\N{DEGREE SIGN} S", "0", f"5\N{DEGREE SIGN} N"])
     ax.set_xlabel("Longitude", labelpad=1)
     ax.set_ylabel("Latitude", labelpad=1)
     ax.set_title(title, color=BLUE, pad=3)
@@ -335,4 +325,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

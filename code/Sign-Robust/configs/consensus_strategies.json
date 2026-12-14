@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "experiment_id": "consensus_strategies",
-  "paper_reference": ["main:2.3", "main:Fig.3d-e", "SI:V.B", "SI:Table S5"],
+  "paper_reference": ["main:2.3", "main:Fig.3d-e", "SI:V.B", "SI:Table S8"],
   "status": "paper_exact",
   "purpose": "Compare DBSCAN with direct all-regression aggregation, majority voting, and Ward hierarchical clustering.",
   "data_generation": {

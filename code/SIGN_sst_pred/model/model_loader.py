@@ -60,4 +60,3 @@ def load_model(args):
 
 if __name__ == '__main__':
     pass
-

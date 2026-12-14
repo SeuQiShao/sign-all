@@ -1,0 +1,41 @@
+library,index,expression
+self,0,$1$
+self,1,$xᵢ$
+self,2,$yᵢ$
+self,3,$zᵢ$
+self,4,$xᵢ²$
+self,5,$yᵢ²$
+self,6,$zᵢ²$
+self,7,$xᵢ yᵢ$
+self,8,$xᵢ zᵢ$
+self,9,$yᵢ zᵢ$
+self,10,$xᵢ³$
+self,11,$yᵢ³$
+self,12,$zᵢ³$
+self,13,$xᵢ² yᵢ$
+self,14,$xᵢ yᵢ²$
+self,15,$\sin(xᵢ)$
+self,16,$\sin(yᵢ)$
+self,17,$\cos(zᵢ)$
+self,18,$e^{xᵢ}$
+self,19,…
+coupling,0,$xᵢ\!-\!xⱼ$
+coupling,1,$yᵢ\!-\!yⱼ$
+coupling,2,$zᵢ\!-\!zⱼ$
+coupling,3,$(xᵢ\!-\!xⱼ)²$
+coupling,4,$(yᵢ\!-\!yⱼ)²$
+coupling,5,$(zᵢ\!-\!zⱼ)²$
+coupling,6,$\sin(xᵢ\!-\!xⱼ)$
+coupling,7,$\sin(yᵢ\!-\!yⱼ)$
+coupling,8,$\sin(zᵢ\!-\!zⱼ)$
+coupling,9,$e^{xⱼ\!-\!xᵢ}$
+coupling,10,$e^{yⱼ\!-\!yᵢ}$
+coupling,11,$e^{zⱼ\!-\!zᵢ}$
+coupling,12,$\cos(xᵢ\!-\!xⱼ)$
+coupling,13,$\cos(yᵢ\!-\!yⱼ)$
+coupling,14,$\cos(zᵢ\!-\!zⱼ)$
+coupling,15,$e^{(xⱼ\!-\!xᵢ)²}$
+coupling,16,$e^{(yⱼ\!-\!yᵢ)²}$
+coupling,17,$e^{(zⱼ\!-\!zᵢ)²}$
+coupling,18,$-\sin(xᵢ\!-\!xⱼ)$
+coupling,19,…

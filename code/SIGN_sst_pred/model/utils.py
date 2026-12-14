@@ -4,13 +4,9 @@ import torch
 import torch.nn.functional as F
 import torch.distributions as tdist
 from torch.autograd import Variable
-from sklearn.metrics import roc_auc_score, r2_score, mean_squared_error
 from collections import defaultdict
-from scipy.spatial.transform import Rotation as R
 import networkx as nx
-import scipy.sparse as sp
 from networkx.algorithms.community import greedy_modularity_communities
-from sklearn.linear_model import OrthogonalMatchingPursuit, LassoCV
 
 def my_softmax(input, axis=1):
     """Based on https://github.com/ethanfetaya/NRI (MIT License)."""
@@ -135,6 +131,7 @@ def edge_accuracy(preds, target, binary=True):
 
 def calc_auroc(pred_edges, GT_edges):
     pred_edges = 1 - pred_edges[:, :, :, 0]
+    from sklearn.metrics import roc_auc_score
     return roc_auc_score(
         GT_edges.cpu().detach().flatten(),
         pred_edges.cpu().detach().flatten(),  # [:, :, 1]
@@ -177,7 +174,7 @@ def distribute_over_GPUs(args, model, num_GPU=None):
             assert (
                 num_GPU <= torch.cuda.device_count()
             ), "You cant use more GPUs than you have."
-            model = torch.nn.DataParallel(model, device_ids=list(range(num_GPU)))
+            model = torch.nn.DataParallel(model, device_ids=[torch.cuda.current_device()] if num_GPU == 1 else list(range(num_GPU)))
             args.batch_size_multiGPU = args.batch_size * num_GPU
     else:
         model = torch.nn.DataParallel(model)
@@ -399,6 +396,7 @@ def networkx_reorder_nodes(G, type=None):
     C = nx.to_scipy_sparse_matrix(G, format='coo')
     new_row = np.array([nodes_map[x] for x in C.row], dtype=np.int32)
     new_col = np.array([nodes_map[x] for x in C.col], dtype=np.int32)
+    import scipy.sparse as sp
     new_C = sp.coo_matrix((C.data, (new_row, new_col)), shape=C.shape)
     new_G = nx.from_scipy_sparse_matrix(new_C)
     return new_G
@@ -445,6 +443,7 @@ def calculate_r2(pred, target):
 
     pred = pred.detach().cpu().numpy().reshape(-1, pred.shape[-1])
     target = target.detach().cpu().numpy().reshape(-1, target.shape[-1])
+    from sklearn.metrics import r2_score
     r2 = r2_score(target, pred, multioutput='uniform_average')
     return r2
 
@@ -701,8 +700,10 @@ def generate_season(args, x, t, max_k = 8, norm = False):
     fft_x = np.fft.rfft(x)
     fft_x_abs = np.abs(fft_x).mean(0)
     freq = np.fft.fftfreq(n, sample_freq)
-    T_max_k = 1/freq[fft_x_abs.argsort()[::-1][:max_k]]
-    np.savetxt('fftx_{}.csv'.format(args.ode_model), fft_x_abs, delimiter=',')
+    with np.errstate(divide="ignore"):
+        T_max_k = 1/freq[fft_x_abs.argsort()[::-1][:max_k]]
+    if args.save:
+        np.savetxt(args.output / "fftx_enso.csv", fft_x_abs, delimiter=",")
     return torch.tensor(T_max_k, dtype=torch.float32)
 
 def coupled_fun_lib(x_i, x_j, poly_p, poly_n, device, activate=False, mask=None, names=False):
@@ -885,4 +886,3 @@ def functions(args, poly_p, poly_n, f_mask, c_mask, activate=False):
 
 if __name__ == '__main__':
     print('Hello World')
-

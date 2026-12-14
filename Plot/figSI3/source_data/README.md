@@ -1,4 +1,5 @@
-# Source data
+# Fig. S3 data
 
-No raw source-data files are required. The direct plotting inputs are the
-current compact CSV files in `../plot_data`.
+The low-rank network table supplies the benchmark panels. Missing-link and missing-node tables cover two network sizes. `Gene` denotes Michaelis–Menten dynamics.
+
+[Plotting tables](../plot_data/) · [Reproduction instructions](../README.md)

@@ -1,13 +1,4 @@
-"""Export compact public plot-data CSVs for Fig. 3.
-
-The exporter is an archival helper.  It reads the E1/E2 and E4
-result package supplied with the project and writes only the compact tables
-needed by ``plot_fig3.py``.  It never modifies the source result files.
-
-Example
--------
-python export_plot_data.py --source-root path/to/paper_revision_data
-"""
+"""Convert experiment outputs to the plotting tables for Fig. 3."""
 
 from __future__ import annotations
 
@@ -131,7 +122,6 @@ def main() -> None:
         "package": "Fig3_phase1_phase2",
         "backend": "Python / matplotlib",
         "plot_data_files": [f.name for f in sorted(out.glob("panel_*.csv"))],
-        "source_data_policy": "No raw source observations are included; compact plot-data CSVs are sufficient for redraw.",
         "panel_scope": {
             "a": "Phase-I support count by system and library",
             "b": "Phase-I/Phase-II support metrics by library",

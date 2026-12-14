@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+logs/
+SIGN_data/*/processed/
+*.pt
+*.csv
+*.log
+run.json
+selection.json

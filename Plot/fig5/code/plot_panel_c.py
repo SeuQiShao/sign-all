@@ -6,7 +6,6 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
-from scipy.stats import norm
 
 
 CODE_ROOT = Path(__file__).resolve().parent
@@ -40,14 +39,15 @@ def read_log_mse(snr: str) -> np.ndarray:
 
 
 def plot_distribution(ax, values: np.ndarray, snr: str) -> tuple[float, float]:
-    fitted_mean, fitted_sigma = norm.fit(values)
+    fitted_mean, fitted_sigma = values.mean(), values.std(ddof=0)
 
     bins = np.linspace(values.min(), values.max(), 45 + 1)
     ax.hist(values, bins=bins, density=True, color=HIST, edgecolor="white",
             linewidth=0.25, alpha=0.95, zorder=1)
 
     x_fit = np.linspace(values.min(), values.max(), 500)
-    y_fit = norm.pdf(x_fit, loc=fitted_mean, scale=fitted_sigma)
+    z = (x_fit - fitted_mean) / fitted_sigma
+    y_fit = np.exp(-0.5 * z**2) / (fitted_sigma * np.sqrt(2 * np.pi))
     ax.plot(x_fit, y_fit, color=FIT, lw=0.85, zorder=3)
     ax.axvline(fitted_mean, color=FIT, lw=0.55, ls=(0, (2.5, 1.8)), zorder=2)
 

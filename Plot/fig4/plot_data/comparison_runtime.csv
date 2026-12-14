@@ -1,0 +1,16 @@
+panel,x,method,mean,std
+comparison_runtime,10,Ours,62.13,2.306
+comparison_runtime,100,Ours,85.5975,3.177
+comparison_runtime,1000,Ours,133.17,4.9427
+comparison_runtime,10000,Ours,236.7918,8.7887
+comparison_runtime,100000,Ours,668.22,24.8014
+comparison_runtime,10,Two-Step,167.8874133,4.2496
+comparison_runtime,100,Two-Step,307.3173947,13.1369
+comparison_runtime,1000,Two-Step,529.0262709,15.2559
+comparison_runtime,10000,Two-Step,2928.869704,130.7167
+comparison_runtime,100000,Two-Step,35473.7326,358.9733
+comparison_runtime,10,LAGNA,95.7680785,2.2912
+comparison_runtime,100,LAGNA,101.173634,3.6641
+comparison_runtime,1000,LAGNA,204.713566,6.3602
+comparison_runtime,10000,LAGNA,1943.678722,36.2889
+comparison_runtime,100000,LAGNA,23192.64732,127.3687

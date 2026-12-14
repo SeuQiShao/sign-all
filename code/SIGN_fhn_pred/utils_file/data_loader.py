@@ -15,7 +15,7 @@ class SimulationDynamic(InMemoryDataset):
     def __init__(self, root, transform=None, pre_transform=None):
         super(SimulationDynamic, self).__init__(root)
         self.root = root
-        self.data, self.slices = torch.load(self.processed_paths[0])
+        self.data, self.slices = torch.load(self.processed_paths[0], weights_only=False)
 
 
     @property
@@ -46,19 +46,6 @@ class SimulationDynamic(InMemoryDataset):
 
     def process(self):
         # Read data into huge `Data` list.
-        data_list = torch.load(self.raw_paths[0])
+        data_list = torch.load(self.raw_paths[0], weights_only=False)
         data, slices = self.collate(data_list)
         torch.save((data, slices), self.processed_paths[0])
-
-
-#         [num_atoms, num_atoms],
-#     )
-
-
-#     data, adj, do, t = batch
-
-
-if __name__ == '__main__':
-    SimulationDynamic('/home/shaoqi/code/SIGN/dataset/HeatDiffusion_10_power_law')
-
-

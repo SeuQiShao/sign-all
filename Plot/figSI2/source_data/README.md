@@ -1,4 +1,5 @@
-# Source data
+# Fig. S2 data
 
-No raw source-data files are required. The direct plotting inputs are the
-current compact CSV files in `../plot_data`.
+The two trajectory files provide observed and inferred states for mutualistic and Chua dynamics. Paired colors identify the highlighted trajectory.
+
+[Plotting tables](../plot_data/) · [Reproduction instructions](../README.md)

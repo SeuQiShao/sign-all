@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "experiment_id": "prediction_temporal_baselines",
-  "paper_reference": ["SI:VII.B.4", "SI:Tables S16-S17"],
+  "paper_reference": ["SI:VII.B.4", "SI:Tables S20-S21"],
   "status": "paper_exact",
   "purpose": "Check whether equation-based rollout accuracy on revised clean SIS and MM can be explained by temporal persistence or AR alone.",
   "data_generation": {
@@ -16,5 +16,5 @@
   "external_comparison_methods": ["Persistence", "AR"],
   "horizons": [1, 5, 10, 20, 50, 99],
   "evaluation": ["mean_nodewise_state_MSE", "temporal_increment_MSE"],
-  "implementation": {"identifier": "../SIGN-phase/trainer.py", "prediction_runner": "not distributed; the former SIGN-prediction runner was retired", "prediction_state_policy": "joint_vector_free_rollout_after_boundary", "external_comparison_note": "Comparison methods are not implemented in this repository."}
+  "implementation": {"identifier": "../SIGN-phase/trainer.py", "prediction_runner": "external rollout evaluation", "prediction_state_policy": "joint_vector_free_rollout_after_boundary", "external_comparison_note": "Comparison methods are not implemented in this repository."}
 }

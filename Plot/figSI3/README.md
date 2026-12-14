@@ -1,12 +1,11 @@
-# FigSI3 basis mismatch trajectories
+# Fig. S3 · Network structure and incomplete observations
 
-This folder contains the Python redraw package for the one-row, five-panel
-trajectory figure: Mutualistic, Chua x1, Chua x2, Chua x3 and Chua 3D. Run
-from this directory with:
+The low-rank network table supplies the benchmark panels. Missing-link and missing-node tables cover two network sizes. `Gene` denotes Michaelis–Menten dynamics.
 
-```powershell
-python code\plot_si3.py
+Run the following command from `figSI3/` after installing the [plotting requirements](../requirements.txt).
+
+```bash
+python code/plot_si3.py
 ```
 
-The script reads only `plot_data` and writes the complete figure plus panels
-a–e to `code/output` as editable SVG/PDF and 600-dpi PNG/TIFF files.
+The script writes the figures to `code/output/` relative to this directory.

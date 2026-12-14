@@ -1,10 +1,5 @@
-# Source data
+# Fig. 2 data
 
-This directory is intentionally empty of raw source observations. Fig. 2 is
-reproducible from the compact, plot-ready CSV matrices in `../plot_data`, so
-the raw XLSX coefficient tables and the original workspace paths are not
-required for the final figure package.
+The error matrices supply the heatmaps. Each trajectory pair has matching time and node axes. `Gene` denotes Michaelis–Menten dynamics and `Fitz` denotes FitzHugh–Nagumo dynamics.
 
-If raw observations are later required for an audit, place them here without
-changing the plotting code; the current script remains driven by
-`../plot_data`.
+[Plotting tables](../plot_data/) · [Reproduction instructions](../README.md)

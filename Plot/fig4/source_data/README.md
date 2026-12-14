@@ -1,4 +1,5 @@
-# Source data
+# Fig. 4 data
 
-No raw source-data files are required for the final redraw. All panels read the
-compact, public-ready plotting tables in `../plot_data`.
+The curves use the supplied sampling, noise and network conditions. Panel e plots missing-node percentages of 1, 5, 10, 15 and 20 in row order within each method. The `x_label` column preserves the original labels.
+
+[Plotting tables](../plot_data/) · [Reproduction instructions](../README.md)

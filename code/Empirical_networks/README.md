@@ -1,8 +1,6 @@
 # Empirical networks
 
-This directory is intentionally a placeholder. Raw empirical networks are
-not redistributed with the SIGN source repository. The manuscript's set
-includes the voles social network, human and mouse gene-regulatory networks,
+The study includes the voles social network, human and mouse gene-regulatory networks,
 human and fly brain networks, the GitHub collaboration network, and Catster.
 The manuscript's Data Availability statement directs readers to the Network
 Repository and the Stanford Large Network Dataset Collection (SNAP); the
@@ -24,9 +22,6 @@ python Data_generation/prepare_empirical_networks.py `
 The large FHN experiment uses the `bn-human` network and the existing
 partition workflow to select 22,198 nodes. That source data and its partition
 output must be obtained externally. The FHN trainer's staging requirements are
-in [`../SIGN_fhn_pred/README.md`](../SIGN_fhn_pred/README.md). ENSO/SST source
-records are supplied in `../SIGN-data/prediction` and
-`../SIGN_sst_pred/SIGN_data`.
+in [`../SIGN_fhn_pred/README.md`](../SIGN_fhn_pred/README.md).
 
-Do not assume that the source repositories grant redistribution rights; cite
-each original dataset as required by its provider and by the manuscript.
+See [SST provenance](../SIGN-data/prediction/SST_PROVENANCE.md) for the ocean temperature graph.

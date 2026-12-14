@@ -1,13 +1,7 @@
-"""Assemble the six-panel robustness Fig. 3 main display.
-
-The plotting inputs are the already curated CSVs under ``data/``.  This file
-does not re-run the experiments or alter the source tables; it only assembles
-the requested 100k-node main display and exports the six standalone panels.
-"""
+"""Draw Fig. 4 from the figure data tables."""
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import matplotlib as mpl
@@ -274,8 +268,7 @@ def panel_b(fig: plt.Figure, ss) -> tuple[list[plt.Axes], dict]:
     plot_dynamics(axes[1], interval, "Sampling interval (Δt)", xlim=(0.005, 0.055), ylim=(0, 0.0365), legend=False)
     for ax in axes:
         align_inner_ylabel(ax)
-    return axes, {"source": ["sampling_points_100k.csv", "sampling_interval_100k.csv"], "rows": [len(points), len(interval)],
-                  "note": "Interval x is the original recorded column-A Delta t; mean and SD, and the resulting displayed bands, are original recorded values rather than estimates."}
+    return axes, {"source": ["sampling_points_100k.csv", "sampling_interval_100k.csv"], "rows": [len(points), len(interval)]}
 
 
 def panel_c(fig: plt.Figure, ss) -> tuple[list[plt.Axes], dict]:
@@ -324,8 +317,7 @@ def panel_c(fig: plt.Figure, ss) -> tuple[list[plt.Axes], dict]:
     chua_stats = plot_error_hist(axes[1], chua_values, "Chua", "#6A9EC0", "MSE")
     move_outer_ylabel(fig, axes[0])
     return axes, {"source": ["mul_errors_all_trajectories.csv", "chua_errors_all_trajectories.csv"], "rows": [len(mul), len(chua)],
-                  "statistics": {"Mul": mul_stats, "Chua": chua_stats},
-                  "note": "Mul and Chua use normal-scale values and lognormal fit curves; Chua uses raw sqrt(MSE_dim0+MSE_dim1+MSE_dim2)."}
+                  "statistics": {"Mul": mul_stats, "Chua": chua_stats}}
 
 
 def panel_d(fig: plt.Figure, ss) -> tuple[list[plt.Axes], dict]:
@@ -336,8 +328,7 @@ def panel_d(fig: plt.Figure, ss) -> tuple[list[plt.Axes], dict]:
     plot_dynamics(axes[1], links, "Missing links (%)", xlim=(0, 42), ylim=(0, 0.70), legend=False)
     for ax in axes:
         align_inner_ylabel(ax)
-    return axes, {"source": ["missing_nodes_100k.csv", "missing_links_100k.csv"], "rows": [len(nodes), len(links)],
-                  "note": "Missing-node percentage is derived from (100000 - observed nodes)/1000; missing-link percentage is source x*100."}
+    return axes, {"source": ["missing_nodes_100k.csv", "missing_links_100k.csv"], "rows": [len(nodes), len(links)]}
 
 
 def panel_e(fig: plt.Figure, ss) -> tuple[list[plt.Axes], dict]:
@@ -351,8 +342,7 @@ def panel_e(fig: plt.Figure, ss) -> tuple[list[plt.Axes], dict]:
     move_outer_ylabel(fig, axes[0])
     align_inner_ylabel(axes[1])
     legend_methods(axes[1], loc="upper left")
-    return axes, {"source": ["comparison_missing_nodes.csv", "comparison_missing_links.csv"], "rows": [len(nodes), len(links)],
-                  "note": "J1 uses the exact MATLAB fig4k.m arrays; E1 displays missing-node percentages 1, 5, 10, 15 and 20; comparison bands are MATLAB mean ± std."}
+    return axes, {"source": ["comparison_missing_nodes.csv", "comparison_missing_links.csv"], "rows": [len(nodes), len(links)]}
 
 
 def panel_f(fig: plt.Figure, ss) -> tuple[list[plt.Axes], dict]:
@@ -369,8 +359,7 @@ def panel_f(fig: plt.Figure, ss) -> tuple[list[plt.Axes], dict]:
         FuncFormatter(lambda value, _: f"{value:.0e}".replace("e+0", "e").replace("e-0", "e-"))
     )
     legend_methods(axes[1], loc="upper left")
-    return axes, {"source": ["comparison_smape_nodes.csv", "comparison_runtime.csv"], "rows": [len(smape), len(runtime)],
-                  "note": "Both axes use log-scaled node count; runtime y-axis is log-scaled and retains MATLAB-recorded SD."}
+    return axes, {"source": ["comparison_smape_nodes.csv", "comparison_runtime.csv"], "rows": [len(smape), len(runtime)]}
 
 
 PANEL_BUILDERS = [panel_a, panel_b, panel_c, panel_d, panel_e, panel_f]
@@ -399,7 +388,7 @@ def build_main() -> list[dict]:
     fig = plt.figure(figsize=(7.2, 4.95), facecolor="white")
     gs = fig.add_gridspec(3, 2, left=0.045, right=0.990, bottom=0.080, top=0.955,
                           wspace=0.06, hspace=0.12)
-    audits: list[dict] = []
+    summaries: list[dict] = []
     for idx, (builder, title) in enumerate(zip(PANEL_BUILDERS, PANEL_TITLES)):
         row, col = divmod(idx, 2)
         ss = gs[row, col]
@@ -412,9 +401,9 @@ def build_main() -> list[dict]:
             row_bbox = Bbox.from_extents(left_bbox.x0, left_bbox.y0 - 0.015, right_bbox.x1, left_bbox.y1)
             add_row_frame(fig, row_bbox)
         add_panel_header(fig, ss.get_position(fig), chr(ord("a") + idx), title)
-        axes, audit = builder(fig, ss)
-        audit.update({"panel": chr(ord("a") + idx), "title": title})
-        audits.append(audit)
+        axes, summary = builder(fig, ss)
+        summary.update({"panel": chr(ord("a") + idx), "title": title})
+        summaries.append(summary)
     save_figure(fig, OUT / "Fig4_main")
     plt.close(fig)
 
@@ -428,16 +417,7 @@ def build_main() -> list[dict]:
         save_figure(fig_p, OUT / f"panel_{chr(ord('a') + idx)}")
         plt.close(fig_p)
 
-    with (OUT / "numeric_audit.json").open("w", encoding="utf-8") as handle:
-        json.dump(audits, handle, ensure_ascii=False, indent=2)
-    pd.DataFrame(audits).to_csv(OUT / "numeric_audit.csv", index=False, encoding="utf-8-sig")
-    if len(audits) >= 3 and "statistics" in audits[2]:
-        statistic_rows = []
-        for system, values in audits[2]["statistics"].items():
-            statistic_rows.append({"system": system, **values})
-        pd.DataFrame(statistic_rows).to_csv(OUT / "c_mse_statistics.csv", index=False, encoding="utf-8-sig")
-
-    return audits
+    return summaries
 
 
 if __name__ == "__main__":
@@ -445,4 +425,3 @@ if __name__ == "__main__":
     print(f"Generated Fig. 4 main and six standalone panels under {OUT}")
     for item in result:
         print(item["panel"], item["title"], item["rows"])
-

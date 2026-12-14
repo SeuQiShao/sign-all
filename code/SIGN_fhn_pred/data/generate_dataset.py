@@ -232,7 +232,7 @@ def get_args():
 
 
     parser.add_argument('--sample_num', type=int, default=1, help='Number of samples to generate')
-    parser.add_argument('--save_path', type=str, default='/data/scratch/acw802/SIGN_lasso_hd_pred', help='Path to save the generated data')
+    parser.add_argument('--save_path', type=str, default='SIGN_data', help='Path to save the generated data')
 
 
     parser.add_argument('--method', type=str, choices=["dopri8", "dopri5", "bosh3", "fehlberg2", "adaptive_heun", "euler", "midpoint", "rk4", "explicit_adams", "implicit_adams", "fixed_adams", "scipy_solver"],
@@ -244,7 +244,7 @@ def get_args():
     #network files: github/musae_git_edges.csv, bn-fly/bn-fly-drosophila_medulla_1.edges, bn-human-BNU_1_0025890_session_178k/bn-human-BNU_1_0025890_session_1.edges
     # catster/soc-catster.edges, fb-indiana/socfb-Indiana.mtx, human-gene/bio-human-gene2.edges, mammalia-voles-bhp-trapping-2k/mammalia-voles-bhp-trapping.edges
     # bio-mouse-gene/bio-mouse-gene.edges
-    parser.add_argument('--file_path', type=str, default='/data/scratch/acw802/networks/bn-human-BNU_1_0025890_session_178k/bn-human-BNU_1_0025890_session_1.edges', help='file path')
+    parser.add_argument('--file_path', type=str, default='network.edges', help='file path')
 
     parser.add_argument('--undirected', type=bool, default=False, help='generate undirected graph')
 

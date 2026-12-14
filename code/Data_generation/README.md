@@ -36,16 +36,4 @@ python Data_generation/generate_dataset.py `
 The canonical E2V3 trainer uses its original PyG dataset interface. Use the
 NPZ adapter when a generated robustness case needs to enter `SIGN-phase`.
 
-FHN and SST preparation scripts are kept separate because the experiments use
-different graph/data sources. These adapters create archival NPZ records; the
-replacement [`SIGN_fhn_pred`](../SIGN_fhn_pred/README.md) and
-[`SIGN_sst_pred`](../SIGN_sst_pred/README.md) trainers use the original
-PyTorch-Geometric dataset layout described in their package README files. The
-large FHN protocol is based on the existing `bn-human` partition workflow and
-produces 22,198 nodes; the public package includes the 1,000-node NPZ record
-only. The SST adapter supports the 71,987-node, 120-step graph trajectory
-supplied under `SIGN-data/prediction`.
-
-Large synthetic trajectories are not committed. Use the generation scripts
-with the parameters in `Sign-Robust/configs` or the manuscript. Empirical
-network downloads are described in `Empirical_networks/README.md`.
+The FHN and SST adapters create time-major NPZ records. The [FHN](../SIGN_fhn_pred/README.md) and [SST](../SIGN_sst_pred/README.md) trainers read PyTorch Geometric data. See [empirical networks](../Empirical_networks/README.md) for the external FHN graph and [SST provenance](../SIGN-data/prediction/SST_PROVENANCE.md) for the SST graph.

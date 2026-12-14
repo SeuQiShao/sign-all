@@ -1,10 +1,5 @@
-# Source data
+# Fig. 1 data
 
-No large raw source files are copied into this submission folder. The packaged
-figure is generated directly from the compact, public-facing CSV tables in
-`../plot_data/`. This keeps the package small while preserving every value used
-by the displayed panels.
+The network and library tables describe the example system. The trajectory file contains a highlighted Rössler node and four context nodes. Empty fields separate observation and prediction windows. The coefficient and node-error tables supply the remaining panels.
 
-To rebuild those CSVs from the original Rössler experiment outputs, run
-`python ../code/export_plot_data.py --data-dir <rollout-directory>
---coefficients <coefficient-json> --output-dir ../plot_data`.
+[Plotting tables](../plot_data/) · [Reproduction instructions](../README.md)

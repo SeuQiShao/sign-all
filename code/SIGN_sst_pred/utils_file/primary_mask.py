@@ -147,9 +147,11 @@ def generate_primary_mask(args, batchs):
         p_num.append(np.sum(np.abs(coef0)>0))
         x_dot.append(x_dot0)
         x_data.append(x_data0)
+    if not coefs:
+        raise ValueError("No nodes with usable neighbourhoods in the Phase I sample")
     vectors_array = np.array(coefs)
     normal_coef = (vectors_array - np.mean(vectors_array, 0))/(np.std(vectors_array, 0) + 1e-5)
-    dbscan = DBSCAN(eps=0.1, min_samples=nums//10)
+    dbscan = DBSCAN(eps=0.1, min_samples=max(1, nums//10))
     dbscan.fit(normal_coef)
 
 
@@ -184,4 +186,3 @@ def generate_primary_mask(args, batchs):
         expression = utils.functions(args, args.poly_p, args.poly_n, f_mask, c_mask, activate=args.activate)[0]
         print('basis:'.format(i), expression)
     return f_mask, c_mask
-

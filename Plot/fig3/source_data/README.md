@@ -1,6 +1,5 @@
-# Raw source data policy
+# Fig. 3 data
 
-No raw source observations are included in this submission package. The Fig. 3 renderer is intentionally self-contained and reads the compact, publication-ready CSV tables in `../plot_data` directly.
+Files `panel_a.csv` through `panel_h.csv` follow the panel lettering. Empty coefficient cells in panel h indicate terms outside the selected support.
 
-`../code/export_plot_data.py` documents an optional route for generating the
-compact tables from the corresponding experiment inputs.
+[Plotting tables](../plot_data/) · [Reproduction instructions](../README.md)

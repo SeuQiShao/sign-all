@@ -1,0 +1,72 @@
+{
+  "format": "SIGN trajectory npz v2",
+  "coordinate_order": "[time, node, state_dimension]",
+  "edge_convention": "edge_index[0] source -> edge_index[1] target",
+  "datasets": [
+    {
+      "file": "synthetic/kuramoto_1d.npz",
+      "role": "smoke_discovery",
+      "system": "kuramoto",
+      "dimension": 1
+    },
+    {
+      "file": "synthetic/heat_1d.npz",
+      "role": "smoke_discovery",
+      "system": "heat",
+      "dimension": 1
+    },
+    {
+      "file": "synthetic/sis_1d.npz",
+      "role": "smoke_discovery",
+      "system": "sis",
+      "dimension": 1
+    },
+    {
+      "file": "synthetic/gene_1d.npz",
+      "role": "smoke_discovery",
+      "system": "gene",
+      "dimension": 1
+    },
+    {
+      "file": "synthetic/mutual_1d.npz",
+      "role": "smoke_discovery",
+      "system": "mutual",
+      "dimension": 1
+    },
+    {
+      "file": "synthetic/fhn_2d.npz",
+      "role": "smoke_discovery",
+      "system": "fhn",
+      "dimension": 2
+    },
+    {
+      "file": "synthetic/rossler_3d.npz",
+      "role": "smoke_discovery",
+      "system": "rossler",
+      "dimension": 3
+    },
+    {
+      "file": "synthetic/hr_3d.npz",
+      "role": "smoke_discovery",
+      "system": "hr",
+      "dimension": 3
+    },
+    {
+      "file": "synthetic/chua_3d.npz",
+      "role": "smoke_discovery",
+      "system": "chua",
+      "dimension": 3
+    },
+    {
+      "file": "prediction/fhn_2d.npz",
+      "role": "smoke_prediction",
+      "system": "fhn",
+      "dimension": 2,
+      "shape": [
+        200,
+        1000,
+        2
+      ]
+    }
+  ]
+}

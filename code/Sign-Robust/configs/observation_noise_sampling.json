@@ -21,6 +21,6 @@
     "coarse_dt": {"dt": [0.01, 0.02, 0.03, 0.04, 0.05], "num_points": 1000}
   },
   "evaluation": ["coefficient_sMAPE", "support_f1", "rollout_MSE", "synchronization_order_parameter_where_applicable"],
-  "notes": ["Main Fig.4a caption says down to 60 dB, while the body and SI specify 30–70 dB; use the SI range.", "SI Fig.S1 panels a–e are N=1000 and f–j are N=100000."],
+  "notes": ["The SNR grid spans 30–70 dB.", "SI Fig.S1 panels a–e are N=1000 and f–j are N=100000."],
   "implementation": {"generator": "../Data_generation/generate_robust.py", "identifier": "../SIGN-phase/trainer.py"}
 }

@@ -1,19 +1,6 @@
-# SIGN-benchmarks: compact Fig. 2 runner
+# Fig. 2 benchmark runner
 
-`SIGN-benchmarks` is the compact reproduction runner for the Fig. 2 benchmark.
-It is not the primary algorithm entry point: `../SIGN-phase/` contains the
-canonical SIGN implementation. This package fixes the Fig. 2 experiment
-surface while delegating the complete E2V3 core algorithm to `SIGN-phase`:
-Phase-I discovers a coefficient-valued sparse support mask, and Phase-II
-trains coefficients on that fixed support. Wide-library scans, ablation
-matrices, and auxiliary experiment controls are omitted here.
-
-The compact runner fixes the paper's clean Fig. 2 setting to the `L1` library
-with the `trig_exp_v2` basis and delegates the canonical Phase-I/Phase-II
-modules to `SIGN-phase`. This keeps both public entry points algorithmically
-consistent while avoiding a second copy of the model implementation.
-
-The implementation keeps the SIGN conventions used by the paper:
+The runner uses [SIGN-phase](../SIGN-phase/README.md) with the L1 library and the `trig_exp_v2` basis for clean trajectories.
 
 - trajectories are stored as `x=[time,node,state_dimension]`;
 - graph edges use `edge_index[0] -> edge_index[1]`;
